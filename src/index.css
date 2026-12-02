@@ -53,6 +53,11 @@
     font-family: var(--font-display);
     text-wrap: balance;
   }
+
+  :focus-visible {
+    outline: 2px solid #F79E75;
+    outline-offset: 3px;
+  }
 }
 
 .beacon-card {

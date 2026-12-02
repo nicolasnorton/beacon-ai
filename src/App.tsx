@@ -183,6 +183,12 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen w-full bg-[#060504] text-white overflow-x-hidden">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#F79E75] focus:text-[#060504] focus:text-xs focus:font-medium"
+      >
+        Skip to main content
+      </a>
       {/* Hero Container with Vertical Molten Amber Light Pillar */}
       <div className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden isolate">
         <BeaconLightCanvas />
@@ -248,33 +254,8 @@ export default function App() {
           )}
         </header>
 
-        {/* Center Hero Copy + 4 Tethered Architectural Callout Nodes */}
-        <section className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 text-center py-10 max-w-6xl mx-auto w-full">
-          {/* Desktop Tethered Nodes Flanked Around the Light Beam */}
-          <div className="hidden lg:flex items-center gap-2.5 absolute left-4 top-[24%] px-3.5 py-2 rounded-full bg-[#120e0b]/85 border border-[#F79E75]/30 text-xs text-neutral-200 backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-[#F79E75] shadow-[0_0_8px_#F79E75]" />
-            <span>Fixed knowledge base</span>
-            <span className="w-10 h-px bg-gradient-to-r from-[#F79E75]/70 to-transparent" />
-          </div>
-
-          <div className="hidden lg:flex items-center gap-2.5 absolute right-4 top-[24%] px-3.5 py-2 rounded-full bg-[#120e0b]/85 border border-[#F79E75]/30 text-xs text-neutral-200 backdrop-blur-md">
-            <span className="w-10 h-px bg-gradient-to-l from-[#F79E75]/70 to-transparent" />
-            <span>Calendar slot booking</span>
-            <span className="w-2 h-2 rounded-full bg-[#F79E75] shadow-[0_0_8px_#F79E75]" />
-          </div>
-
-          <div className="hidden lg:flex items-center gap-2.5 absolute left-8 bottom-[22%] px-3.5 py-2 rounded-full bg-[#120e0b]/85 border border-[#F79E75]/30 text-xs text-neutral-200 backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-[#F79E75] shadow-[0_0_8px_#F79E75]" />
-            <span>Lead qualification</span>
-            <span className="w-8 h-px bg-gradient-to-r from-[#F79E75]/70 to-transparent" />
-          </div>
-
-          <div className="hidden lg:flex items-center gap-2.5 absolute right-8 bottom-[22%] px-3.5 py-2 rounded-full bg-[#120e0b]/85 border border-[#F79E75]/30 text-xs text-neutral-200 backdrop-blur-md">
-            <span className="w-8 h-px bg-gradient-to-l from-[#F79E75]/70 to-transparent" />
-            <span>Forced 911 &amp; human handoff</span>
-            <span className="w-2 h-2 rounded-full bg-[#F79E75] shadow-[0_0_8px_#F79E75]" />
-          </div>
-
+        {/* Center Hero Copy — clean, uncluttered focal light pillar */}
+        <section className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 text-center py-10 max-w-4xl mx-auto w-full">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -328,6 +309,8 @@ export default function App() {
         </div>
       </div>
 
+      {/* Main Content */}
+      <main id="main-content" tabIndex={-1}>
       {/* How It Works: Bento Matrix Orbiting Isometric Amber Cube Hub */}
       <section id="how-it-works" className="py-16 sm:py-24 px-6 sm:px-10 md:px-16 bg-[#060504] border-t border-white/10">
         <div className="max-w-6xl mx-auto">
@@ -526,11 +509,12 @@ export default function App() {
                   <label htmlFor="bc-name" className="block text-xs text-neutral-300 mb-1">Name</label>
                   <input
                     id="bc-name"
+                    autoComplete="name"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Sam Cole (example data)"
-                    className="w-full rounded-xl px-4 py-2.5 text-sm bg-black/70 border border-white/15 text-white focus:outline-none focus:border-[#F79E75]"
+                    className="w-full rounded-xl px-4 py-2.5 text-sm bg-black/70 border border-white/15 text-white focus-visible:outline-2 focus-visible:outline-[#F79E75] focus-visible:outline-offset-2 focus:border-[#F79E75]"
                   />
                 </div>
                 <div>
@@ -538,11 +522,12 @@ export default function App() {
                   <input
                     id="bc-email"
                     type="email"
+                    autoComplete="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="sam.cole@example.com"
-                    className="w-full rounded-xl px-4 py-2.5 text-sm bg-black/70 border border-white/15 text-white focus:outline-none focus:border-[#F79E75]"
+                    className="w-full rounded-xl px-4 py-2.5 text-sm bg-black/70 border border-white/15 text-white focus-visible:outline-2 focus-visible:outline-[#F79E75] focus-visible:outline-offset-2 focus:border-[#F79E75]"
                   />
                 </div>
               </div>
@@ -551,11 +536,12 @@ export default function App() {
                 <label htmlFor="bc-company" className="block text-xs text-neutral-300 mb-1">Company</label>
                 <input
                   id="bc-company"
+                  autoComplete="organization"
                   required
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                   placeholder="Example SMB (example data)"
-                  className="w-full rounded-xl px-4 py-2.5 text-sm bg-black/70 border border-white/15 text-white focus:outline-none focus:border-[#F79E75]"
+                  className="w-full rounded-xl px-4 py-2.5 text-sm bg-black/70 border border-white/15 text-white focus-visible:outline-2 focus-visible:outline-[#F79E75] focus-visible:outline-offset-2 focus:border-[#F79E75]"
                 />
               </div>
 
@@ -568,7 +554,7 @@ export default function App() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Interested in an AI receptionist demo (example data)"
-                  className="w-full rounded-xl px-4 py-2.5 text-sm bg-black/70 border border-white/15 text-white focus:outline-none focus:border-[#F79E75] resize-none"
+                  className="w-full rounded-xl px-4 py-2.5 text-sm bg-black/70 border border-white/15 text-white focus-visible:outline-2 focus-visible:outline-[#F79E75] focus-visible:outline-offset-2 focus:border-[#F79E75] resize-none"
                 />
               </div>
 
@@ -586,6 +572,7 @@ export default function App() {
           )}
         </div>
       </section>
+      </main>
 
       {/* Footer with oversized BEACON wordmark + horizon amber glow */}
       <footer className="relative pt-10 px-6 sm:px-10 bg-[#060504] border-t border-white/10 overflow-hidden">
