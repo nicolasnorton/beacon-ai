@@ -1,6 +1,8 @@
-import { useState, type FormEvent } from 'react'
-import { ArrowRight, ArrowUpRight, CheckCircle2, Menu, ShieldAlert, X } from 'lucide-react'
+import Lenis from 'lenis'
+import { useEffect, useState, type FormEvent } from 'react'
+import { ArrowRight, ArrowUpRight, CalendarCheck2, CheckCircle2, Menu, ShieldAlert, Sparkles, UserCheck, X } from 'lucide-react'
 import { motion } from 'motion/react'
+import { BeaconLightCanvas } from './components/BeaconLightCanvas'
 import {
   EXAMPLE_BEACON_FIXTURE,
   isMockModeEnabled,
@@ -21,21 +23,25 @@ const HOW_IT_WORKS_STEPS = [
     step: '01',
     title: 'Fixed Knowledge Base Chat',
     body: 'Answers ordinary office questions strictly from an approved practice file. Unknown topics are never invented.',
+    icon: Sparkles,
   },
   {
     step: '02',
     title: 'Lead Qualification',
     body: 'Collects new or existing patient status, reason for visit, insurance question, preferred days, and pain check.',
+    icon: UserCheck,
   },
   {
     step: '03',
     title: 'Calendar Slot Booking',
     body: 'Checks open 30- or 60-minute slots on your GoHighLevel or HubSpot calendar and creates a human-review task.',
+    icon: CalendarCheck2,
   },
   {
     step: '04',
     title: 'Forced Human Handoff',
     body: 'Immediately escalates pain, clinical questions, billing disputes, or after-hours requests—instructing 911 for emergencies.',
+    icon: ShieldAlert,
   },
 ]
 
@@ -57,6 +63,47 @@ const TOOL_INTEGRATIONS = [
   },
 ]
 
+function IsometricAmberCubeHub() {
+  return (
+    <div className="relative flex items-center justify-center py-6">
+      <div
+        className="absolute w-52 h-52 rounded-full pointer-events-none"
+        style={{
+          background: 'radial-gradient(circle, rgba(247,158,117,0.34) 0%, rgba(217,130,54,0.12) 48%, transparent 74%)',
+          filter: 'blur(12px)',
+        }}
+        aria-hidden="true"
+      />
+      <div className="relative animate-cube-float">
+        <svg width="136" height="148" viewBox="0 0 136 148" fill="none" aria-label="Beacon central routing hub">
+          <defs>
+            <linearGradient id="cubeTop" x1="68" y1="8" x2="68" y2="74" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FFF3E2" />
+              <stop offset="100%" stopColor="#F79E75" />
+            </linearGradient>
+            <linearGradient id="cubeLeft" x1="14" y1="42" x2="68" y2="140" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#D98236" />
+              <stop offset="100%" stopColor="#3B1E0D" />
+            </linearGradient>
+            <linearGradient id="cubeRight" x1="122" y1="42" x2="68" y2="140" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#8F491C" />
+              <stop offset="100%" stopColor="#1B0F08" />
+            </linearGradient>
+          </defs>
+          {/* Top face */}
+          <polygon points="68,10 122,41 68,72 14,41" fill="url(#cubeTop)" fillOpacity="0.92" stroke="#FFF3E2" strokeOpacity="0.6" />
+          {/* Left face */}
+          <polygon points="14,41 68,72 68,136 14,105" fill="url(#cubeLeft)" stroke="#F79E75" strokeOpacity="0.45" />
+          {/* Right face */}
+          <polygon points="122,41 68,72 68,136 122,105" fill="url(#cubeRight)" stroke="#F79E75" strokeOpacity="0.35" />
+          {/* Inner glowing core */}
+          <circle cx="68" cy="72" r="5" fill="#FFF3E2" />
+        </svg>
+      </div>
+    </div>
+  )
+}
+
 export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [name, setName] = useState('')
@@ -73,6 +120,29 @@ export default function App() {
 
   const mockMode = isMockModeEnabled()
   const willowbrookUrl = (import.meta.env.VITE_WILLOWBROOK_DEMO_URL ?? '').trim() || '#live-demo'
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) return
+
+    const lenis = new Lenis({
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    })
+
+    let rafId = 0
+    const raf = (time: number) => {
+      lenis.raf(time)
+      rafId = requestAnimationFrame(raf)
+    }
+    rafId = requestAnimationFrame(raf)
+
+    return () => {
+      cancelAnimationFrame(rafId)
+      lenis.destroy()
+    }
+  }, [])
 
   function fillExample() {
     setName(EXAMPLE_BEACON_FIXTURE.name)
@@ -112,17 +182,10 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-screen w-full bg-black text-white overflow-x-hidden">
-      {/* Hero Container */}
+    <div className="relative min-h-screen w-full bg-[#060504] text-white overflow-x-hidden">
+      {/* Hero Container with Vertical Molten Amber Light Pillar */}
       <div className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden isolate">
-        <div className="absolute inset-0 pointer-events-none z-0">
-          <img
-            src="/images/beacon-hero.jpg"
-            alt=""
-            className="w-full h-full object-cover object-center opacity-85"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black" />
-        </div>
+        <BeaconLightCanvas />
 
         {/* Navbar */}
         <header className="relative z-20 w-full pt-7 pb-4 px-6 sm:px-10 md:px-16">
@@ -130,35 +193,47 @@ export default function App() {
             <a href="#" className="flex items-center gap-2.5">
               <svg viewBox="0 0 32 32" className="w-6 h-6" fill="none" aria-hidden="true">
                 <rect width="32" height="32" rx="9" fill="#F79E75" />
-                <path d="M32 0C32 17.6731 17.6731 32 0 32V0H32Z" fill="#000000" />
+                <path d="M32 0C32 17.6731 17.6731 32 0 32V0H32Z" fill="#060504" />
               </svg>
               <span className="font-display text-[18px] font-semibold tracking-[-0.03em]">Beacon</span>
             </a>
 
-            <nav className="hidden md:flex items-center gap-8" aria-label="Primary">
+            <nav
+              className="hidden md:flex items-center gap-7 px-6 py-2 rounded-full bg-[#120e0b]/75 border border-[#F79E75]/20 backdrop-blur-xl"
+              aria-label="Primary"
+            >
               {NAV_LINKS.map((l) => (
                 <a
                   key={l.href}
                   href={l.href}
-                  className="text-sm text-neutral-300 hover:text-white transition-colors"
+                  className="text-[13.5px] text-neutral-300 hover:text-white transition-colors"
                 >
                   {l.label}
                 </a>
               ))}
             </nav>
 
+            <a
+              href="#contact"
+              className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#060504] text-[13px] font-medium hover:bg-neutral-100 transition-colors"
+            >
+              <span>$50/hr</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               className="md:hidden p-2 text-neutral-300 hover:text-white"
               aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
             >
               {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
 
           {mobileOpen && (
-            <div className="md:hidden mt-3 p-4 rounded-2xl bg-[#0d0e11]/95 border border-white/10 flex flex-col gap-3">
+            <div className="md:hidden mt-3 p-4 rounded-2xl bg-[#120e0b]/95 border border-[#F79E75]/25 flex flex-col gap-3">
               {NAV_LINKS.map((l) => (
                 <a
                   key={l.href}
@@ -173,25 +248,48 @@ export default function App() {
           )}
         </header>
 
-        {/* Center Hero Copy */}
-        <section className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 text-center py-10">
-          <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.82)_0%,rgba(0,0,0,0.45)_52%,transparent_80%)] -z-10"
-            aria-hidden="true"
-          />
+        {/* Center Hero Copy + 4 Tethered Architectural Callout Nodes */}
+        <section className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 text-center py-10 max-w-6xl mx-auto w-full">
+          {/* Desktop Tethered Nodes Flanked Around the Light Beam */}
+          <div className="hidden lg:flex items-center gap-2.5 absolute left-4 top-[24%] px-3.5 py-2 rounded-full bg-[#120e0b]/85 border border-[#F79E75]/30 text-xs text-neutral-200 backdrop-blur-md">
+            <span className="w-2 h-2 rounded-full bg-[#F79E75] shadow-[0_0_8px_#F79E75]" />
+            <span>Fixed knowledge base</span>
+            <span className="w-10 h-px bg-gradient-to-r from-[#F79E75]/70 to-transparent" />
+          </div>
+
+          <div className="hidden lg:flex items-center gap-2.5 absolute right-4 top-[24%] px-3.5 py-2 rounded-full bg-[#120e0b]/85 border border-[#F79E75]/30 text-xs text-neutral-200 backdrop-blur-md">
+            <span className="w-10 h-px bg-gradient-to-l from-[#F79E75]/70 to-transparent" />
+            <span>Calendar slot booking</span>
+            <span className="w-2 h-2 rounded-full bg-[#F79E75] shadow-[0_0_8px_#F79E75]" />
+          </div>
+
+          <div className="hidden lg:flex items-center gap-2.5 absolute left-8 bottom-[22%] px-3.5 py-2 rounded-full bg-[#120e0b]/85 border border-[#F79E75]/30 text-xs text-neutral-200 backdrop-blur-md">
+            <span className="w-2 h-2 rounded-full bg-[#F79E75] shadow-[0_0_8px_#F79E75]" />
+            <span>Lead qualification</span>
+            <span className="w-8 h-px bg-gradient-to-r from-[#F79E75]/70 to-transparent" />
+          </div>
+
+          <div className="hidden lg:flex items-center gap-2.5 absolute right-8 bottom-[22%] px-3.5 py-2 rounded-full bg-[#120e0b]/85 border border-[#F79E75]/30 text-xs text-neutral-200 backdrop-blur-md">
+            <span className="w-8 h-px bg-gradient-to-l from-[#F79E75]/70 to-transparent" />
+            <span>Forced 911 &amp; human handoff</span>
+            <span className="w-2 h-2 rounded-full bg-[#F79E75] shadow-[0_0_8px_#F79E75]" />
+          </div>
+
           <motion.div
-            initial={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141416]/90 border border-[#F79E75]/40 mb-6"
+            transition={{ duration: 0.45 }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#16110d]/90 border border-[#F79E75]/45 mb-6 backdrop-blur-md"
           >
-            <span className="w-2 h-2 rounded-full bg-[#F79E75]" />
+            <span className="w-2 h-2 rounded-full bg-[#F79E75] shadow-[0_0_8px_#F79E75]" />
             <span className="text-xs font-medium text-white">AI Receptionist &amp; Workflow Implementation</span>
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            className="font-display text-display-xs sm:text-display-sm md:text-display-md lg:text-display-lg font-medium text-white max-w-4xl drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]"
+            transition={{ duration: 0.55, delay: 0.08 }}
+            className="font-display text-display-xs sm:text-display-sm md:text-display-md lg:text-display-lg font-medium text-white max-w-4xl drop-shadow-[0_6px_30px_rgba(0,0,0,0.92)]"
           >
             AI receptionists that qualify.
             <br />
@@ -199,9 +297,10 @@ export default function App() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-6 text-lede text-neutral-200 max-w-xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]"
+            transition={{ duration: 0.55, delay: 0.16 }}
+            className="mt-6 text-lede text-neutral-200 max-w-xl drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]"
           >
             Answer ordinary office questions from a fixed knowledge base, qualify new leads, book calendar slots, and hand off urgent or unknown requests to a person.
           </motion.p>
@@ -209,58 +308,88 @@ export default function App() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <a
               href="#live-demo"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-black font-medium text-sm hover:bg-neutral-100 transition-colors"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#060504] font-medium text-sm hover:bg-neutral-100 transition-all shadow-[0_12px_36px_-10px_rgba(247,158,117,0.55)]"
             >
               <span>Inspect Live Demo</span>
               <ArrowUpRight className="w-4 h-4 stroke-[2.4]" />
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-[#F79E75]/40 bg-[#141416]/80 text-white text-sm hover:border-[#F79E75] transition-colors"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-[#F79E75]/45 bg-[#14100d]/85 backdrop-blur-md text-white text-sm hover:border-[#F79E75] transition-colors"
             >
               <span>$50/hour on Upwork</span>
             </a>
           </div>
         </section>
 
-        {/* Bottom hero spacer */}
-        <div className="relative z-10 pb-8 text-center text-xs text-neutral-400">
+        {/* Bottom hero micro-note */}
+        <div className="relative z-10 pb-8 px-6 text-center text-xs text-neutral-400">
           No invented packages, metrics, or client logos • Built for transparent implementation
         </div>
       </div>
 
-      {/* How It Works */}
-      <section id="how-it-works" className="py-16 sm:py-20 px-6 sm:px-10 md:px-16 bg-black border-t border-white/10">
+      {/* How It Works: Bento Matrix Orbiting Isometric Amber Cube Hub */}
+      <section id="how-it-works" className="py-16 sm:py-24 px-6 sm:px-10 md:px-16 bg-[#060504] border-t border-white/10">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs uppercase tracking-[0.16em] text-[#F79E75] font-medium">How It Works</span>
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="text-xs uppercase tracking-[0.18em] text-[#F79E75] font-medium">How It Flows</span>
             <h2 className="mt-3 font-display text-display-xs sm:text-display-sm font-semibold text-white">
-              Chat, qualification, booking, and human handoff
+              Chat, qualification, booking, and <span className="text-[#F79E75]">human handoff</span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {HOW_IT_WORKS_STEPS.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-2xl bg-[#0d0e11] border border-white/10 p-6 flex flex-col justify-between hover:border-[#F79E75]/40 transition-colors"
-              >
-                <div>
-                  <span className="font-mono text-xs text-[#F79E75]">{item.step}</span>
-                  <h3 className="mt-2 font-display text-lg font-semibold text-white">{item.title}</h3>
-                  <p className="mt-2 text-sm text-[#8E929A] leading-relaxed">{item.body}</p>
-                </div>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div className="lg:col-span-4 space-y-5">
+              {HOW_IT_WORKS_STEPS.slice(0, 2).map((item) => {
+                const Icon = item.icon
+                return (
+                  <div key={item.step} className="beacon-card rounded-2xl p-6 transition-colors">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs text-[#F79E75]">{item.step}</span>
+                      <Icon className="w-4 h-4 text-[#F79E75]" />
+                    </div>
+                    <h3 className="mt-3 font-display text-lg font-semibold text-white">{item.title}</h3>
+                    <p className="mt-2 text-sm text-[#9ca0a8] leading-relaxed">{item.body}</p>
+                  </div>
+                )
+              })}
+            </div>
+
+            <div className="lg:col-span-4 flex flex-col items-center justify-center text-center py-4">
+              <IsometricAmberCubeHub />
+              <span className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#F79E75]/90">
+                KB + Calendar Core
+              </span>
+              <p className="mt-1.5 text-xs text-neutral-400 max-w-[230px]">
+                Every conversation routes cleanly between fixed facts, calendar slots, and human escalation.
+              </p>
+            </div>
+
+            <div className="lg:col-span-4 space-y-5">
+              {HOW_IT_WORKS_STEPS.slice(2, 4).map((item) => {
+                const Icon = item.icon
+                return (
+                  <div key={item.step} className="beacon-card rounded-2xl p-6 transition-colors">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs text-[#F79E75]">{item.step}</span>
+                      <Icon className="w-4 h-4 text-[#F79E75]" />
+                    </div>
+                    <h3 className="mt-3 font-display text-lg font-semibold text-white">{item.title}</h3>
+                    <p className="mt-2 text-sm text-[#9ca0a8] leading-relaxed">{item.body}</p>
+                  </div>
+                )
+              })}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Live Demo: Willowbrook Family Dental (Fictional Demo) */}
-      <section id="live-demo" className="py-16 sm:py-20 px-6 sm:px-10 md:px-16 bg-black border-t border-white/10">
-        <div className="max-w-5xl mx-auto rounded-3xl bg-[#0c0d10] border border-[#F79E75]/35 p-6 sm:p-10 space-y-6">
+      <section id="live-demo" className="py-16 sm:py-20 px-6 sm:px-10 md:px-16 bg-[#060504] border-t border-white/10">
+        <div className="max-w-5xl mx-auto rounded-3xl beacon-card p-6 sm:p-10 space-y-6 relative overflow-hidden">
+          <div className="absolute top-0 inset-x-12 h-[2px] bg-gradient-to-r from-transparent via-[#F79E75]/80 to-transparent" />
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141416] border border-[#F79E75]/40 text-xs text-[#F79E75] font-medium">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14110e] border border-[#F79E75]/45 text-xs text-[#F79E75] font-medium">
               Live Demo Reference • Fictional Practice
             </span>
             <span className="text-xs text-neutral-400">Willowbrook Family Dental (Austin, TX Demo)</span>
@@ -273,7 +402,7 @@ export default function App() {
           {/* Required 911 & Fictional Practice Disclaimers */}
           <div
             role="status"
-            className="rounded-2xl bg-[#14151B] border border-[#F79E75]/40 p-4 flex items-start gap-3 text-sm text-neutral-200"
+            className="rounded-2xl bg-[#141210] border border-[#F79E75]/45 p-4 flex items-start gap-3 text-sm text-neutral-200"
           >
             <ShieldAlert className="w-5 h-5 text-[#F79E75] shrink-0 mt-0.5" />
             <div>
@@ -287,24 +416,24 @@ export default function App() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-            <div className="rounded-xl bg-black/60 border border-white/10 p-4">
+            <div className="rounded-xl bg-black/55 border border-white/10 p-4">
               <div className="text-[#F79E75] font-medium">Fixed KB Answers</div>
-              <p className="mt-1 text-[#8E929A]">Hours (Mon–Thu 8–5, Fri 8–2 CT) and four services only: exams, cleanings, whitening, fillings.</p>
+              <p className="mt-1 text-[#9ca0a8]">Hours (Mon–Thu 8–5, Fri 8–2 CT) and four services only: exams, cleanings, whitening, fillings.</p>
             </div>
-            <div className="rounded-xl bg-black/60 border border-white/10 p-4">
+            <div className="rounded-xl bg-black/55 border border-white/10 p-4">
               <div className="text-[#F79E75] font-medium">Calendar + Review Task</div>
-              <p className="mt-1 text-[#8E929A]">Books 30- or 60-minute slots in GoHighLevel and opens a human-review task on every booking.</p>
+              <p className="mt-1 text-[#9ca0a8]">Books 30- or 60-minute slots in GoHighLevel and opens a human-review task on every booking.</p>
             </div>
-            <div className="rounded-xl bg-black/60 border border-white/10 p-4">
+            <div className="rounded-xl bg-black/55 border border-white/10 p-4">
               <div className="text-[#F79E75] font-medium">Forced Escalation</div>
-              <p className="mt-1 text-[#8E929A]">Pain, clinical questions, billing disputes, or unknown topics hand off to a person immediately.</p>
+              <p className="mt-1 text-[#9ca0a8]">Pain, clinical questions, billing disputes, or unknown topics hand off to a person immediately.</p>
             </div>
           </div>
 
           <div className="pt-2">
             <a
               href={willowbrookUrl}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F79E75] text-[#141416] font-semibold text-sm hover:brightness-105 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F79E75] text-[#141416] font-semibold text-sm hover:brightness-105 transition-all shadow-[0_10px_30px_-8px_rgba(247,158,117,0.5)]"
             >
               <span>Open Willowbrook Demo</span>
               <ArrowRight className="w-4 h-4" />
@@ -314,24 +443,24 @@ export default function App() {
       </section>
 
       {/* Integrations (Tools, not partnerships) */}
-      <section id="integrations" className="py-16 sm:py-20 px-6 sm:px-10 md:px-16 bg-black border-t border-white/10">
+      <section id="integrations" className="py-16 sm:py-20 px-6 sm:px-10 md:px-16 bg-[#060504] border-t border-white/10">
         <div className="max-w-5xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs uppercase tracking-[0.16em] text-[#F79E75] font-medium">Integrations</span>
+            <span className="text-xs uppercase tracking-[0.18em] text-[#F79E75] font-medium">Integrations</span>
             <h2 className="mt-3 font-display text-2xl sm:text-3xl font-semibold text-white">
               Tools wired into your stack
             </h2>
-            <p className="mt-2 text-sm text-[#8E929A]">
+            <p className="mt-2 text-sm text-[#9ca0a8]">
               Named strictly as implementation tools—not as granted partnerships.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {TOOL_INTEGRATIONS.map((tool) => (
-              <div key={tool.name} className="rounded-2xl bg-[#0d0e11] border border-white/10 p-6">
+              <div key={tool.name} className="beacon-card rounded-2xl p-6 transition-colors">
                 <h3 className="font-display text-lg font-semibold text-white">{tool.name}</h3>
                 <div className="mt-1 text-xs text-[#F79E75]">{tool.role}</div>
-                <p className="mt-2.5 text-sm text-[#8E929A]">{tool.note}</p>
+                <p className="mt-2.5 text-sm text-[#9ca0a8]">{tool.note}</p>
               </div>
             ))}
           </div>
@@ -339,20 +468,20 @@ export default function App() {
       </section>
 
       {/* Pricing & Contact */}
-      <section id="contact" className="py-16 sm:py-20 px-6 sm:px-10 md:px-16 bg-black border-t border-white/10">
+      <section id="contact" className="py-16 sm:py-20 px-6 sm:px-10 md:px-16 bg-[#060504] border-t border-white/10">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-8">
-            <span className="text-xs uppercase tracking-[0.16em] text-[#F79E75] font-medium">Pricing &amp; Contact</span>
+            <span className="text-xs uppercase tracking-[0.18em] text-[#F79E75] font-medium">Pricing &amp; Contact</span>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl font-semibold text-white">
-              $50 per hour on Upwork
+              $50 per hour <span className="text-[#F79E75]">on Upwork</span>
             </h2>
-            <p className="mt-2 text-sm text-[#8E929A]">
+            <p className="mt-2 text-sm text-[#9ca0a8]">
               Or send a message below to discuss your AI receptionist implementation. {mockMode ? '(Demo Mock Mode active.)' : ''}
             </p>
           </div>
 
           {result ? (
-            <div className="rounded-3xl bg-[#0c0d10] border border-[#F79E75]/45 p-8 text-center space-y-4">
+            <div className="rounded-3xl beacon-card p-8 text-center space-y-4">
               <CheckCircle2 className="w-10 h-10 text-[#F79E75] mx-auto" />
               <h3 className="font-display text-xl font-semibold text-white">Request Received</h3>
               <p className="text-sm text-neutral-300">
@@ -369,13 +498,14 @@ export default function App() {
           ) : (
             <form
               onSubmit={handleSubmit}
-              className="rounded-3xl bg-[#0c0d10] border border-white/10 p-6 sm:p-8 space-y-4"
+              className="rounded-3xl beacon-card p-6 sm:p-8 space-y-4 relative overflow-hidden"
             >
+              <div className="absolute top-0 inset-x-10 h-[2px] bg-gradient-to-r from-transparent via-[#F79E75] to-transparent" />
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={fillExample}
-                  className="px-4 py-1.5 rounded-full border border-[#F79E75]/40 bg-[#14151B] text-xs text-neutral-200 hover:text-white cursor-pointer"
+                  className="px-4 py-1.5 rounded-full border border-[#F79E75]/40 bg-[#14110e] text-xs text-neutral-200 hover:text-white cursor-pointer"
                 >
                   Fill Example Data (Sam Cole)
                 </button>
@@ -447,7 +577,7 @@ export default function App() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#F79E75] text-[#141416] font-semibold text-sm hover:brightness-105 cursor-pointer"
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#F79E75] text-[#141416] font-semibold text-sm hover:brightness-105 cursor-pointer shadow-[0_10px_28px_-8px_rgba(247,158,117,0.45)]"
               >
                 <span>{submitting ? 'Submitting…' : 'Send Message'}</span>
                 <ArrowUpRight className="w-4 h-4 stroke-[2.4]" />
@@ -457,14 +587,22 @@ export default function App() {
         </div>
       </section>
 
-      {/* Footer with oversized BEACON wordmark */}
-      <footer className="relative pt-10 px-6 sm:px-10 bg-black border-t border-white/10 overflow-hidden">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8E929A]">
+      {/* Footer with oversized BEACON wordmark + horizon amber glow */}
+      <footer className="relative pt-10 px-6 sm:px-10 bg-[#060504] border-t border-white/10 overflow-hidden">
+        <div
+          className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[70vw] h-40 rounded-full"
+          style={{
+            background: 'radial-gradient(ellipse, rgba(247,158,117,0.22) 0%, transparent 70%)',
+            filter: 'blur(26px)',
+          }}
+          aria-hidden="true"
+        />
+        <div className="relative z-10 max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9ca0a8]">
           <span>Beacon — AI Receptionist Implementation ($50/hour on Upwork)</span>
-          <span>No invented metrics, packages, or client logos • No INHAUS content</span>
+          <span>No invented metrics, packages, or client logos</span>
         </div>
         <div className="relative z-0 mt-8 -mb-[3.5vw] select-none pointer-events-none" aria-hidden="true">
-          <div className="font-display font-black text-center leading-[0.74] tracking-[-0.055em] text-[19vw] bg-gradient-to-b from-[#F79E75] via-[#7d5240] to-black bg-clip-text text-transparent">
+          <div className="font-display font-black text-center leading-[0.74] tracking-[-0.055em] text-[19vw] bg-gradient-to-b from-[#F79E75] via-[#7d5240] to-[#060504] bg-clip-text text-transparent">
             BEACON
           </div>
         </div>
