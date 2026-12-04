@@ -119,7 +119,8 @@ export default function App() {
   } | null>(null)
 
   const mockMode = isMockModeEnabled()
-  const willowbrookUrl = (import.meta.env.VITE_WILLOWBROOK_DEMO_URL ?? '').trim() || '#live-demo'
+  const willowbrookUrl =
+    (import.meta.env.VITE_WILLOWBROOK_DEMO_URL ?? '').trim() || 'https://willowbrook-dental-d1d.pages.dev/'
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -416,6 +417,8 @@ export default function App() {
           <div className="pt-2">
             <a
               href={willowbrookUrl}
+              target={willowbrookUrl.startsWith('http') ? '_blank' : undefined}
+              rel={willowbrookUrl.startsWith('http') ? 'noreferrer' : undefined}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F79E75] text-[#141416] font-semibold text-sm hover:brightness-105 transition-all shadow-[0_10px_30px_-8px_rgba(247,158,117,0.5)]"
             >
               <span>Open Willowbrook Demo</span>
